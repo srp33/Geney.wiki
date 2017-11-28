@@ -90,5 +90,5 @@ The `features` key will always have `numOptions` and `options`, but `options` ma
 
 ### Response: 
 
-An object representing the possible values for that metadata type. This is used when there are too many metadata types to search through, and you need to load the metadata values one by one. The values have the same possibilities as the response from 
+An object representing the possible values for that metadata type. This is used when there are too many metadata types to search through, and you need to load the metadata values one by one. The values have the same possibilities as the response from [this endpoint](#get-apidatasetsidmeta).
 
