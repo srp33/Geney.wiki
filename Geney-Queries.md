@@ -36,7 +36,7 @@ The values provided in the `features` and `metaTypes` arrays are used to make su
 ```
 sampleID,cancerType,yearsOfSurvival,gender,BRCA1,BRCA2,EGFR
 ```
-If you leave either of these arrays empty, Geney will assume you want **ALL** of the metaTypes and/or features.
+Note that we included an additional metadata type that we did not include in our filters. Also, if you leave either of these arrays empty, Geney will assume you want **ALL** of the metaTypes and/or features included in your output.
 
 ## Schema
 
