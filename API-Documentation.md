@@ -155,6 +155,30 @@ An array of strings, each one being a different option that matched the search v
 
 #### Post Body:
 
-A valid Geney filter
+A valid [Geney query](https://github.com/srp33/Geney/wiki/Geney-Queries) as JSON. Note that you can leave the `features` and `metaTypes` arrays empty since we are only going to look at the filters to count the samples.
 
 ### Response: 
+
+An integer, which is the number of samples that matched the given filters.
+
+```json
+123
+```
+
+
+## POST:  `/api/datasets/:id/download`
+
+### Request:
+
+`:id` - dataset id
+
+#### Post Body:
+
+Because we want the browser to download the response as a new file, we submit a form via a POST request that opens a new browser tab so we don't lose our work. Since we are submitting a form we cannot send our request as raw JSON, but as form data which is is essentially a list of key-value pairs. This endpoint requires there to be two keys `query` and `options` which are both simply JSON strings.
+
+`query` - a valid [Geney query](https://github.com/srp33/Geney/wiki/Geney-Queries) as a string.
+`options` - a JSON string with a `fileformat` property that is one of the supported file formats.
+
+### Response: 
+
+The response depends on the file format provided, and will include a [`Content-Disposition`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Disposition) header to prompt the browser to download the response as a file rather than display it on the screen. 
