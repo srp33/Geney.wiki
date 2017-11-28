@@ -181,4 +181,4 @@ Because we want the browser to download the response as a new file, we submit a 
 
 ### Response: 
 
-The response depends on the file format provided, and will include a [`Content-Disposition`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Disposition) header to prompt the browser to download the response as a file rather than display it on the screen. 
+A subset of the initial dataset as requested via the query. It will include a [`Content-Disposition`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Disposition) header to prompt the browser to download the response as a file rather than display it on the screen. 
