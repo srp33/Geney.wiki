@@ -92,3 +92,69 @@ The `features` key will always have `numOptions` and `options`, but `options` ma
 
 An object representing the possible values for that metadata type. This is used when there are too many metadata types to search through, and you need to load the metadata values one by one. The values have the same possibilities as the response from [this endpoint](#get-apidatasetsidmeta).
 
+#### Example 1
+```json
+{
+  "numOptions": 3,
+  "options": ["option1","option2","option3"]
+}
+```
+#### Example 2
+```json
+{
+  "min": 0,
+  "max": 5,
+  "options": "continuous"
+}
+```
+#### Example 3
+```json
+{
+  "numOptions": 1200,
+  "options": null
+}
+```
+
+## GET:  `/api/datasets/:id/meta/search/:search_str`
+
+### Request:
+
+`:id` - dataset id
+`:search_str` - **OPTIONAL** search value to try and match
+
+### Response: 
+
+An array of strings, each one being a different metadata type that matched the search value. If no search value is provided, it will return the first 100 metadata types, as well as "sampleID". When a search value is provided, it will return a maximum of 100 values.
+
+```json
+["metadata1","metadata12","sampleID"]
+```
+
+
+## GET:  `/api/datasets/:id/meta/:meta_type/search/:search_str`
+
+### Request:
+
+`:id` - dataset id
+`:meta_type` - name of metadata type or "features" to search features
+`:search_str` - **OPTIONAL** search value to try and match
+
+### Response: 
+
+An array of strings, each one being a different option that matched the search value for the metadata type given. If no search value is provided, it will return the first 100 values. When a search value is provided, it will return a maximum of 100 values.
+
+```json
+["option1","option2","option3"]
+```
+
+## POST:  `/api/datasets/:id/samples`
+
+### Request:
+
+`:id` - dataset id
+
+#### Post Body:
+
+A valid Geney filter
+
+### Response: 
