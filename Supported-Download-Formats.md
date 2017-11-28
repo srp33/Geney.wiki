@@ -1,5 +1,5 @@
 Currently we support the following file formats
-* TSV (Tab-Separated Values) 
-* CSV (Comma-Separated Values)
-* JSON (JavaScript Object Notation)
+* tsv (Tab-Separated Values) 
+* csv (Comma-Separated Values)
+* json (JavaScript Object Notation)
 
