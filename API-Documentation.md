@@ -135,9 +135,9 @@ An array of strings, each one being a different metadata type that matched the s
 
 ### Request:
 
-`:id` - dataset id
-`:meta_type` - name of metadata type or "features" to search features
-`:search_str` - **OPTIONAL** search value to try and match
+* `:id` - dataset id
+* `:meta_type` - name of metadata type or "features" to search features
+* `:search_str` - **OPTIONAL** search value to try and match
 
 ### Response: 
 
@@ -151,7 +151,7 @@ An array of strings, each one being a different option that matched the search v
 
 ### Request:
 
-`:id` - dataset id
+* `:id` - dataset id
 
 #### Post Body:
 
@@ -170,14 +170,14 @@ An integer, which is the number of samples that matched the given filters.
 
 ### Request:
 
-`:id` - dataset id
+* `:id` - dataset id
 
 #### Post Body:
 
 Because we want the browser to download the response as a new file, we submit a form via a POST request that opens a new browser tab so we don't lose our work. Since we are submitting a form we cannot send our request as raw JSON, but as form data which is is essentially a list of key-value pairs. This endpoint requires there to be two keys `query` and `options` which are both simply JSON strings.
 
-`query` - a valid [Geney query](https://github.com/srp33/Geney/wiki/Geney-Queries) as a string.
-`options` - a JSON string with a `fileformat` property that is one of the supported file formats.
+* `query` - a valid [Geney query](https://github.com/srp33/Geney/wiki/Geney-Queries) as a string.
+* `options` - a JSON string with a `fileformat` property that is one of the supported file formats.
 
 ### Response: 
 
